@@ -27,7 +27,10 @@ def main() -> None:
     assert 1 <= len(TEXT) <= 280, f"entry must be 1-280 chars, got {len(TEXT)}"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
+    entry = out_dir / "entry.txt"
+    entry.write_text(TEXT + "\n", encoding="utf-8")
+    # Read back what the judge will read: exactly the formula, one newline.
+    assert entry.read_text(encoding="utf-8") == TEXT + "\n", "entry.txt drifted"
 
 
 if __name__ == "__main__":
